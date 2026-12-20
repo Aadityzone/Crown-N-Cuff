@@ -1,0 +1,19 @@
+import React from 'react';
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+const PrivateRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div class="min-h-screen bg-black flex items-center justify-center">
+        <div class="w-12 h-12 border-t-2 border-r-2 border-crimson rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  return user ? children : <Navigate to="/login" replace />;
+};
+
+export default PrivateRoute;

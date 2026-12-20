@@ -1,0 +1,28 @@
+{
+  "name": "crown-cuff",
+  "version": "1.0.0",
+  "description": "Crown $ Cuff Premium Full-Stack E-Commerce Store",
+  "main": "server/server.js",
+  "scripts": {
+    "build": "npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "start": "node server/server.js",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "seed": "npm run seed --prefix server",
+    "migrate:atlas": "node server/scripts/migrate-to-atlas.js",
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "concurrently": "^8.2.2",
+    "firebase-admin": "^14.3.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.3.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

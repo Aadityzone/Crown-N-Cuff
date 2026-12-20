@@ -1,0 +1,260 @@
+const fs = require('fs');
+const path = require('path');
+const dotenv = require('dotenv');
+const mongoose = require('mongoose');
+const envPath = path.resolve(__dirname, '../.env');
+
+dotenv.config({ path: envPath });
+
+const express = require('express');
+const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const connectDB = require('./config/db');
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const { aiAndBotBlocker, bruteForceTracker } = require('./middleware/securityMiddleware');
+const notificationRoutes = require('./routes/notificationRoutes');
+
+// Route imports
+const authRoutes = require('./routes/authRoutes');
+const productRoutes = require('./routes/productRoutes');
+const cartRoutes = require('./routes/cartRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const uploadRoutes = require('./routes/uploadRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const shippingRoutes = require('./routes/shippingRoutes');
+const couponRoutes = require('./routes/couponRoutes');
+
+// Connect to Database
+connectDB();
+
+const app = express();
+app.set('trust proxy', 1);
+
+// Security HTTP headers
+app.use(helmet({
+  crossOriginResourcePolicy: false, // Allow loading images from backend locally
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  contentSecurityPolicy: process.env.NODE_ENV === 'production' ? {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", 'https://checkout.razorpay.com', 'https://accounts.google.com', 'https://apis.google.com'],
+      frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com', 'https://*.razorpay.com', 'https://accounts.google.com'],
+      connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com', 'https://*.razorpay.com', 'https://accounts.google.com', 'https://fcm.googleapis.com'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com', 'https://images.unsplash.com', 'https://lh3.googleusercontent.com'],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com']
+    }
+  } : false
+}));
+
+// CORS Configuration
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5000',
+  'http://127.0.0.1:5000'
+];
+
+if (process.env.CLIENT_URL) {
+  process.env.CLIENT_URL.split(',').forEach(origin => {
+    const trimmed = origin.trim().replace(/\/$/, '');
+    if (trimmed && !allowedOrigins.includes(trimmed)) {
+      allowedOrigins.push(trimmed);
+    }
+  });
+}
+
+if (process.env.RENDER_EXTERNAL_URL) {
+  const renderOrigin = process.env.RENDER_EXTERNAL_URL.trim().replace(/\/$/, '');
+  if (renderOrigin && !allowedOrigins.includes(renderOrigin)) {
+    allowedOrigins.push(renderOrigin);
+  }
+}
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    const normalizedOrigin = origin.replace(/\/$/, '');
+    if (allowedOrigins.indexOf(normalizedOrigin) !== -1 || process.env.NODE_ENV !== 'production') {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS policy does not allow access from origin: ${origin}`));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
+};
+app.use(cors(corsOptions));
+
+// Body Parser & Cookies (bounded payload sizes + preserve rawBody for Razorpay webhooks)
+app.use(express.json({
+  limit: '100kb',
+  verify: (req, res, buf) => {
+    if (req.originalUrl && req.originalUrl.startsWith('/api/orders/webhook/')) {
+      req.rawBody = buf;
+    }
+  }
+}));
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+app.use(cookieParser());
+
+// Anti-AI-agent, scanner trap, exploit payload blocker & brute-force IP ban tracker
+app.use(aiAndBotBlocker);
+app.use('/api', bruteForceTracker);
+app.use('/api', (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  next();
+});
+
+// Recursive NoSQL operator & prototype pollution sanitizer
+const sanitizeInput = (value) => {
+  if (Array.isArray(value)) {
+    return value.map(sanitizeInput);
+  }
+  if (value && typeof value === 'object') {
+    const clean = {};
+    for (const [key, val] of Object.entries(value)) {
+      if (
+        key.startsWith('$') ||
+        key.includes('.') ||
+        key === '__proto__' ||
+        key === 'constructor' ||
+        key === 'prototype'
+      ) {
+        continue;
+      }
+      clean[key] = sanitizeInput(val);
+    }
+    return clean;
+  }
+  return value;
+};
+
+app.use((req, res, next) => {
+  if (req.body && typeof req.body === 'object') {
+    req.body = sanitizeInput(req.body);
+  }
+  if (req.query && typeof req.query === 'object') {
+    const sanitizedQuery = sanitizeInput(req.query);
+    for (const key of Object.keys(req.query)) {
+      if (!(key in sanitizedQuery)) {
+        delete req.query[key];
+      } else {
+        const val = sanitizedQuery[key];
+        // Prevent HTTP parameter pollution on scalar query parameters
+        req.query[key] = Array.isArray(val) ? val[val.length - 1] : val;
+      }
+    }
+  }
+  if (req.params && typeof req.params === 'object') {
+    req.params = sanitizeInput(req.params);
+  }
+  next();
+});
+
+// Origin / CSRF guard for cookie-authenticated mutating requests
+app.use('/api', (req, res, next) => {
+  const mutating = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
+  if (!mutating || req.path.startsWith('/shipping/webhook/') || req.path.startsWith('/orders/webhook/')) {
+    return next();
+  }
+
+  const origin = req.headers.origin;
+  if (origin) {
+    const normalized = origin.replace(/\/$/, '');
+    if (allowedOrigins.includes(normalized)) {
+      return next();
+    }
+    return res.status(403).json({ message: 'Forbidden origin' });
+  }
+
+  // In production, require a matching Origin/Referer when relying on cookies without Bearer header
+  if (process.env.NODE_ENV === 'production' && req.cookies?.token && !req.headers.authorization) {
+    const referer = req.headers.referer;
+    if (referer) {
+      try {
+        const refOrigin = new URL(referer).origin;
+        if (allowedOrigins.includes(refOrigin)) {
+          return next();
+        }
+      } catch (_) {}
+    }
+    return res.status(403).json({ message: 'Missing or invalid request origin' });
+  }
+
+  next();
+});
+
+// Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200, // Limit each IP to 200 requests per window
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.path.startsWith('/orders/webhook/') || req.path.startsWith('/shipping/webhook/'),
+  message: { message: 'Too many requests from this IP, please try again after 15 minutes.' }
+});
+app.use('/api', limiter);
+
+// Serve static images folder with cache headers
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '7d' }));
+
+// API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/shipping', shippingRoutes);
+app.use('/api/coupons', couponRoutes);
+
+// Health check for Render / uptime monitors
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    ok: true,
+    env: process.env.NODE_ENV || 'development',
+    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  });
+});
+
+// Serve built React frontend in production (single-service deployment on Render)
+const clientDistPath = path.resolve(__dirname, '../client/dist');
+const shouldServeClient = process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true';
+
+if (shouldServeClient && fs.existsSync(path.join(clientDistPath, 'index.html'))) {
+  app.use(express.static(clientDistPath, { maxAge: '1d' }));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.send('Crown $ Cuff Backend REST API is running...');
+  });
+}
+
+// Error handling middleware
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+const server = app.listen(PORT, () => {
+  console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+});
+
+process.on('unhandledRejection', (err, promise) => {
+  console.error(`Unhandled Rejection Error: ${err.message}`);
+  server.close(() => process.exit(1));
+});

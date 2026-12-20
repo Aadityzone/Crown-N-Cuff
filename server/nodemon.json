@@ -1,0 +1,19 @@
+{
+  "watch": [
+    "server.js",
+    "controllers",
+    "models",
+    "routes",
+    "middleware",
+    "config",
+    "../.env"
+  ],
+  "ignore": [
+    "uploads/**",
+    "scripts/**",
+    "data/**",
+    "*.log"
+  ],
+  "ext": "js,json,env",
+  "delay": 1000
+}
