@@ -60,19 +60,41 @@ if (!targetUri || !targetUri.startsWith('mongodb+srv://')) {
 
     let prodUpserted = 0;
     for (const p of products) {
-      await TargetProduct.updateOne({ slug: p.slug }, { $set: p }, { upsert: true });
+      const { _id, updatedAt, createdAt, ...prodFields } = p;
+      await TargetProduct.collection.updateOne(
+        { slug: p.slug },
+        {
+          $set: prodFields,
+          $setOnInsert: { _id, createdAt: createdAt || new Date() },
+          $currentDate: { updatedAt: true }
+        },
+        { upsert: true }
+      );
       prodUpserted++;
     }
 
     let userUpserted = 0;
     for (const u of users) {
-      await TargetUser.updateOne({ email: u.email }, { $setOnInsert: u }, { upsert: true });
+      await TargetUser.collection.updateOne(
+        { email: u.email },
+        { $setOnInsert: u },
+        { upsert: true }
+      );
       userUpserted++;
     }
 
     let couponUpserted = 0;
     for (const c of coupons) {
-      await TargetCoupon.updateOne({ code: c.code }, { $set: c }, { upsert: true });
+      const { _id, updatedAt, createdAt, ...couponFields } = c;
+      await TargetCoupon.collection.updateOne(
+        { code: c.code },
+        {
+          $set: couponFields,
+          $setOnInsert: { _id, createdAt: createdAt || new Date() },
+          $currentDate: { updatedAt: true }
+        },
+        { upsert: true }
+      );
       couponUpserted++;
     }
 
