@@ -42,3 +42,5 @@ Disallow: /checkout
 Disallow: /my-account
 Disallow: /cart
 Disallow: /wishlist
+
+Sitemap: https://crown-n-cuff.onrender.com/sitemap.xml

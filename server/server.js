@@ -186,6 +186,7 @@ app.use('/api', (req, res, next) => {
         if (allowedOrigins.includes(refOrigin)) {
           return next();
         }
+
       } catch (_) { }
     }
     return res.status(403).json({ message: 'Missing or invalid request origin' });
@@ -228,6 +229,69 @@ app.get('/api/health', (req, res) => {
     env: process.env.NODE_ENV || 'development',
     db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
   });
+});
+
+// Dynamic XML sitemap for Google Search Console (auto-includes all products)
+app.get('/sitemap.xml', async (req, res) => {
+  try {
+    const Product = require('./models/Product');
+    const baseUrl = (
+      process.env.CLIENT_URL ||
+      process.env.RENDER_EXTERNAL_URL ||
+      'https://crown-n-cuff.onrender.com'
+    )
+      .split(',')[0]
+      .trim()
+      .replace(/\/$/, '');
+
+    const staticPaths = [
+      { path: '/', priority: '1.0', changefreq: 'daily' },
+      { path: '/shop', priority: '0.9', changefreq: 'daily' },
+      { path: '/watches', priority: '0.9', changefreq: 'daily' },
+      { path: '/sunglasses', priority: '0.9', changefreq: 'daily' },
+      { path: '/perfumes', priority: '0.8', changefreq: 'weekly' },
+      { path: '/about-us', priority: '0.6', changefreq: 'monthly' },
+      { path: '/contact-us', priority: '0.6', changefreq: 'monthly' },
+      { path: '/faq', priority: '0.5', changefreq: 'monthly' },
+      { path: '/shipping-policy', priority: '0.4', changefreq: 'monthly' },
+      { path: '/refund-policy', priority: '0.4', changefreq: 'monthly' },
+      { path: '/privacy-policy', priority: '0.4', changefreq: 'monthly' },
+      { path: '/terms-conditions', priority: '0.4', changefreq: 'monthly' },
+      { path: '/track-order', priority: '0.4', changefreq: 'monthly' }
+    ];
+
+    const products = await Product.find({}, { slug: 1, updatedAt: 1 }).lean();
+
+    const escapeXml = (str) =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+
+    const staticUrls = staticPaths
+      .map(
+        (u) =>
+          `  <url><loc>${escapeXml(baseUrl + u.path)}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
+      )
+      .join('\n');
+
+    const productUrls = products
+      .filter((p) => p.slug)
+      .map((p) => {
+        const lastmod = p.updatedAt ? new Date(p.updatedAt).toISOString().split('T')[0] : '';
+        return `  <url><loc>${escapeXml(`${baseUrl}/products/${p.slug}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+      })
+      .join('\n');
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticUrls}\n${productUrls}\n</urlset>`;
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.status(200).send(xml);
+  } catch (err) {
+    console.error('Sitemap error:', err.message);
+    res.status(500).send('Unable to generate sitemap');
+  }
 });
 
 // Serve built React frontend in production (single-service deployment on Render)
