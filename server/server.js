@@ -7,6 +7,7 @@ const envPath = path.resolve(__dirname, '../.env');
 dotenv.config({ path: envPath });
 
 const express = require('express');
+const compression = require('compression');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const helmet = require('helmet');
@@ -33,6 +34,7 @@ connectDB();
 
 const app = express();
 app.set('trust proxy', 1);
+app.use(compression());
 
 // Security HTTP headers
 app.use(helmet({
@@ -201,8 +203,8 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
-// Serve static images folder with cache headers
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '7d' }));
+// Serve static images folder with long browser cache headers
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '30d' }));
 
 // API Routes
 app.use('/api/auth', authRoutes);

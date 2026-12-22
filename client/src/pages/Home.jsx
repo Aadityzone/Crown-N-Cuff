@@ -213,8 +213,10 @@ const Home = () => {
 
           <img
             ref={heroImageRef}
-            src="https://images.unsplash.com/photo-1619134778706-7015533a6150?w=2200&auto=format&fit=crop&q=90"
+            src="https://images.unsplash.com/photo-1619134778706-7015533a6150?w=1400&auto=format&fit=crop&q=75&fm=webp"
             alt="Crown $ Cuff luxury watch"
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-[-5%] w-[110%] h-[110%] object-cover opacity-55 slow-zoom transition-transform duration-300 ease-out"
           />
 
@@ -415,6 +417,8 @@ const Home = () => {
                 <img
                   src={category.image}
                   alt={category.title}
+                  loading="lazy"
+                  decoding="async"
                   className={`absolute inset-0 w-full h-full object-cover opacity-55 md:opacity-50 grayscale group-hover:grayscale-0 group-active:grayscale-0 group-hover:scale-110 group-active:scale-110 transition-all duration-500 md:duration-[1.2s] ease-out ${
                     isTouched ? 'grayscale-0 scale-110 opacity-85' : ''
                   }`}
@@ -572,8 +576,10 @@ const Home = () => {
       <section className="relative min-h-[45vh] py-14 md:py-0 md:min-h-[75vh] flex items-center overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1800&auto=format&fit=crop&q=90"
+          src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1200&auto=format&fit=crop&q=75&fm=webp"
           alt="Watch detail"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
 
