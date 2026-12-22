@@ -39,6 +39,7 @@ app.use(compression());
 // Security HTTP headers
 app.use(helmet({
   crossOriginResourcePolicy: false, // Allow loading images from backend locally
+  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' }, // Allow Razorpay 3DS & Google Sign-In popups
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   contentSecurityPolicy: process.env.NODE_ENV === 'production' ? {
     directives: {
@@ -185,7 +186,7 @@ app.use('/api', (req, res, next) => {
         if (allowedOrigins.includes(refOrigin)) {
           return next();
         }
-      } catch (_) {}
+      } catch (_) { }
     }
     return res.status(403).json({ message: 'Missing or invalid request origin' });
   }
