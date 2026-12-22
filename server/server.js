@@ -43,9 +43,10 @@ app.use(helmet({
   contentSecurityPolicy: process.env.NODE_ENV === 'production' ? {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", 'https://checkout.razorpay.com', 'https://accounts.google.com', 'https://apis.google.com'],
+      scriptSrc: ["'self'", 'https://checkout.razorpay.com', 'https://cdn.razorpay.com', 'https://accounts.google.com', 'https://apis.google.com', 'https://www.gstatic.com'],
+      workerSrc: ["'self'", 'blob:'],
       frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com', 'https://*.razorpay.com', 'https://accounts.google.com'],
-      connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com', 'https://*.razorpay.com', 'https://accounts.google.com', 'https://fcm.googleapis.com'],
+      connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com', 'https://*.razorpay.com', 'https://accounts.google.com', 'https://www.gstatic.com', 'https://fcm.googleapis.com', 'https://fcmregistrations.googleapis.com', 'https://firebaseinstallations.googleapis.com'],
       imgSrc: ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com', 'https://images.unsplash.com', 'https://lh3.googleusercontent.com'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com']
