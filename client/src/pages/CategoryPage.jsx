@@ -104,7 +104,7 @@ const CategoryPage = ({ category }) => {
           smallTitle: 'Time / Precision / Presence',
           subtitle:
             'Precision engineering and premium designs for every moment.',
-          img: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=2200&auto=format&fit=crop&q=90'
+          img: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1400&auto=format&fit=crop&q=75&fm=webp'
         };
 
       case 'sunglasses':
@@ -122,7 +122,7 @@ const CategoryPage = ({ category }) => {
           smallTitle: 'Scent / Memory / Identity',
           subtitle:
             'Distinctive fragrances leaving unforgettable impressions.',
-          img: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=2200&auto=format&fit=crop&q=90'
+          img: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1400&auto=format&fit=crop&q=75&fm=webp'
         };
 
       default:
@@ -131,7 +131,7 @@ const CategoryPage = ({ category }) => {
           smallTitle: 'Crown $ Cuff',
           subtitle:
             'Discover the collection curated for those who stand apart.',
-          img: 'https://images.unsplash.com/photo-1619134778706-7015533a6150?w=2200&auto=format&fit=crop&q=90'
+          img: 'https://images.unsplash.com/photo-1619134778706-7015533a6150?w=1400&auto=format&fit=crop&q=75&fm=webp'
         };
     }
   };
@@ -156,7 +156,8 @@ const CategoryPage = ({ category }) => {
 
       <section className="
         relative
-        min-h-[78vh]
+        min-h-[34svh]
+        md:min-h-[78vh]
         flex
         items-end
         overflow-hidden
@@ -225,19 +226,24 @@ const CategoryPage = ({ category }) => {
           w-full
           max-w-[1600px]
           mx-auto
-          px-6
+          px-4
           sm:px-10
           lg:px-16
-          pb-16
+          pt-8
+          pb-6
+          md:pt-0
           md:pb-24
         ">
 
           <p className="
             text-crimson
-            text-[9px]
+            text-[8px]
+            md:text-[9px]
             uppercase
-            tracking-[0.55em]
-            mb-6
+            tracking-[0.35em]
+            md:tracking-[0.55em]
+            mb-2.5
+            md:mb-6
           ">
             Crown $ Cuff — {banner.smallTitle}
           </p>
@@ -245,12 +251,14 @@ const CategoryPage = ({ category }) => {
 
           <h1 className="
             font-playfair
-            text-6xl
-            sm:text-7xl
+            text-4xl
+            sm:text-6xl
             md:text-[8rem]
             lg:text-[9.5rem]
-            leading-[0.78]
-            tracking-[-0.07em]
+            leading-[0.88]
+            md:leading-[0.78]
+            tracking-[-0.04em]
+            md:tracking-[-0.07em]
             max-w-5xl
           ">
             {banner.title.split(' ').map((word, index) => (
@@ -270,23 +278,28 @@ const CategoryPage = ({ category }) => {
             sm:flex-row
             sm:items-end
             justify-between
-            gap-8
-            mt-10
+            gap-3
+            md:gap-8
+            mt-3
+            md:mt-10
           ">
 
             <p className="
               max-w-md
               text-xs
               md:text-sm
-              leading-7
-              text-white/50
+              leading-5
+              md:leading-7
+              text-white/55
+              md:text-white/50
             ">
               {banner.subtitle}
             </p>
 
 
             <div className="
-              flex
+              hidden
+              md:flex
               items-center
               gap-3
               text-white/35
@@ -316,40 +329,46 @@ const CategoryPage = ({ category }) => {
       <section className="
         max-w-[1600px]
         mx-auto
-        px-6
+        px-4
         sm:px-10
         lg:px-16
-        pt-20
+        pt-6
         md:pt-28
       ">
 
         <div className="
           flex
-          flex-col
-          md:flex-row
+          flex-row
           md:items-end
-          md:justify-between
-          gap-8
+          justify-between
+          items-end
+          gap-3
+          md:gap-8
           border-b
           border-white/[0.08]
-          pb-8
+          pb-4
+          md:pb-8
         ">
 
           <div>
 
             <p className="
               text-crimson
-              text-[9px]
+              text-[8px]
+              md:text-[9px]
               uppercase
-              tracking-[0.45em]
-              mb-4
+              tracking-[0.35em]
+              md:tracking-[0.45em]
+              mb-1.5
+              md:mb-4
             ">
               The Collection
             </p>
 
             <h2 className="
               font-playfair
-              text-4xl
+              text-2xl
+              sm:text-3xl
               md:text-5xl
               tracking-[-0.04em]
             ">
@@ -362,18 +381,22 @@ const CategoryPage = ({ category }) => {
           </div>
 
 
-          <div className="md:text-right">
+          <div className="text-right shrink-0">
 
             <p className="
               text-[9px]
               uppercase
-              tracking-[0.3em]
-              text-white/30
+              tracking-[0.25em]
+              md:tracking-[0.3em]
+              text-white/40
+              md:text-white/30
             ">
               {totalCount} Designs
             </p>
 
             <p className="
+              hidden
+              md:block
               text-xs
               text-white/40
               mt-2
@@ -395,10 +418,11 @@ const CategoryPage = ({ category }) => {
       <div className="
         max-w-[1600px]
         mx-auto
-        px-6
+        px-4
         sm:px-10
         lg:px-16
-        py-8
+        py-3
+        md:py-8
       ">
 
         <div className="

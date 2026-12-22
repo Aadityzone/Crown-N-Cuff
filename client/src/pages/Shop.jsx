@@ -641,28 +641,28 @@ const Shop = () => {
 
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
-          <p className="text-crimson text-[10px] uppercase tracking-[0.35em] mb-5">
+          <p className="text-crimson text-[9px] md:text-[10px] uppercase tracking-[0.35em] mb-2 md:mb-5">
             Crown $ Cuff
           </p>
 
-          <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">
+          <h1 className="font-playfair text-4xl md:text-7xl lg:text-8xl leading-none">
             The
             <span className="italic text-white/30">
               {' '}Collection.
             </span>
           </h1>
 
-          <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-7">
+          <div className="mt-3 md:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-7">
 
-            <p className="max-w-xl text-sm text-white/30 leading-7">
+            <p className="max-w-xl text-xs md:text-sm text-white/40 md:text-white/30 leading-5 md:leading-7">
               A carefully curated collection of watches,
               sunglasses, fragrances and statement pieces
               designed for those who refuse ordinary.
             </p>
 
-            <div className="flex items-center gap-3 text-white/20">
+            <div className="hidden md:flex items-center gap-3 text-white/20">
 
               <Sparkles className="w-4 h-4 text-crimson" />
 
@@ -683,11 +683,11 @@ const Shop = () => {
           COLLECTION AREA
       ====================================================== */}
 
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 md:py-16">
 
         {/* TOOLBAR */}
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 border-y border-white/10 py-5 mb-10">
+        <div className="flex flex-row md:items-center justify-between gap-3 md:gap-5 border-y border-white/10 py-3 mb-5 md:py-5 md:mb-10">
 
           <div className="flex items-center gap-4">
 
