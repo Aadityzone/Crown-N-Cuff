@@ -567,12 +567,21 @@ const createOrder = async (req, res) => {
       }
     }
 
-    // Automatically create Delhivery shipment for verified paid or confirmed COD orders
-    try {
-      await createOrReconcileShipmentForOrder(createdOrder);
-    } catch (shipmentErr) {
-      console.warn('[Auto Shipping] Delhivery automated shipment creation warning:', shipmentErr.message);
-      await recordFailedShipmentAttempt(createdOrder, shipmentErr.message);
+    // Skip live Delhivery auto-manifest for Razorpay Test Mode orders so fake test payments never summon a real courier
+    const isRazorpayTestOrder =
+      !isCodOrder &&
+      String(process.env.RAZORPAY_KEY_ID || '').trim().startsWith('rzp_test_');
+
+    if (isRazorpayTestOrder) {
+      console.info(`[Auto Shipping] Skipped live Delhivery manifest for Razorpay Test Mode order ${createdOrder._id}`);
+    } else {
+      // Automatically create Delhivery shipment for verified live paid or confirmed COD orders
+      try {
+        await createOrReconcileShipmentForOrder(createdOrder);
+      } catch (shipmentErr) {
+        console.warn('[Auto Shipping] Delhivery automated shipment creation warning:', shipmentErr.message);
+        await recordFailedShipmentAttempt(createdOrder, shipmentErr.message);
+      }
     }
 
     const populatedOrder = await Order.findById(createdOrder._id).populate('shipment');
@@ -798,7 +807,8 @@ const handleRazorpayWebhook = async (req, res) => {
           await existingOrder.save();
         }
 
-        if (!existingOrder.shipment) {
+        const isRazorpayTestMode = String(process.env.RAZORPAY_KEY_ID || '').trim().startsWith('rzp_test_');
+        if (!existingOrder.shipment && !isRazorpayTestMode) {
           try {
             await createOrReconcileShipmentForOrder(existingOrder);
           } catch (shipmentErr) {
