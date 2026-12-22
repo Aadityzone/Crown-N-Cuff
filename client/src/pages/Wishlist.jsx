@@ -98,7 +98,7 @@ const Wishlist = () => {
 
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
             <p className="text-crimson text-[10px] uppercase tracking-[0.35em] mb-5">
               Crown $ Cuff
@@ -118,7 +118,7 @@ const Wishlist = () => {
 
         {/* EMPTY */}
 
-        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 md:py-20">
 
           <div className="min-h-[450px] border border-white/10 bg-[#080808] flex items-center justify-center text-center px-6">
 
@@ -184,7 +184,7 @@ const Wishlist = () => {
 
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
           <div className="flex items-start gap-5">
 
@@ -536,7 +536,7 @@ const Wishlist = () => {
 
       <section className="border-t border-white/10">
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 md:py-20">
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
 

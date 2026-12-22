@@ -88,8 +88,8 @@ const Cart = () => {
 
       <section className="
         relative
-        pt-32
-        pb-16
+        pt-8
+        pb-6
         md:pt-40
         md:pb-20
         border-b
@@ -180,10 +180,10 @@ const Cart = () => {
       <main className="
         max-w-[1600px]
         mx-auto
-        px-6
+        px-4
         sm:px-10
         lg:px-16
-        py-16
+        py-6
         md:py-20
       ">
 

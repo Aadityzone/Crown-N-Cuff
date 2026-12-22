@@ -59,7 +59,7 @@ const SearchResults = () => {
           </span>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
           <p className="text-crimson text-xs uppercase tracking-[0.3em] mb-5">
             Crown $ Cuff

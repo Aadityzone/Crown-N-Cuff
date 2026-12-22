@@ -898,7 +898,7 @@ const ProductDetails = () => {
           PRODUCT INFORMATION TABS
       ====================================================== */}
 
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-7 md:py-20">
 
         <div className="border border-white/10 bg-[#080808]">
 
@@ -1276,7 +1276,7 @@ const ProductDetails = () => {
 
       <section className="border-t border-white/10">
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 md:py-16">
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 

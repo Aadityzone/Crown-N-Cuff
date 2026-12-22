@@ -699,7 +699,7 @@ const Checkout = () => {
 
       <div className="border-b border-white/10">
 
-        <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 md:py-20">
 
           <button
             onClick={() =>
@@ -835,7 +835,7 @@ const Checkout = () => {
       ========================= */}
 
       {step === 1 && (
-        <main className="max-w-6xl mx-auto px-6 pb-24">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 md:pb-24">
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -1022,7 +1022,7 @@ const Checkout = () => {
       ========================= */}
 
       {step === 2 && (
-        <main className="max-w-6xl mx-auto px-6 pb-24">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 md:pb-24">
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -1291,7 +1291,7 @@ const Checkout = () => {
       ========================= */}
 
       {step === 3 && (
-        <main className="max-w-6xl mx-auto px-6 pb-24">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 md:pb-24">
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
