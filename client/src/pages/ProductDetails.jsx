@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import api from '../services/api';
+import { applyPageSeo, buildProductJsonLd } from '../utils/seo';
 import {
   Star,
   Heart,
@@ -92,6 +93,27 @@ const ProductDetails = () => {
     fetchProductDetails();
   }, [slug]);
 
+  useEffect(() => {
+    if (!product) return;
+    const effectivePrice = Number(product.discountPrice || product.price || 0);
+    const pricePart = effectivePrice > 0 ? ` — ₹${effectivePrice.toLocaleString('en-IN')}` : '';
+    const desc = (product.description || `${product.name} available at Crown & Cuff.`).slice(0, 155);
+    const rawImg = product.images?.[0] || '/crown-cuff-logo.png';
+    const ogImage = rawImg.startsWith('http')
+      ? rawImg
+      : `https://crown-n-cuff.onrender.com${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
+
+    applyPageSeo({
+      title: `${product.name}${pricePart} | Crown & Cuff`,
+      description: desc,
+      canonicalPath: `/products/${product.slug}`,
+      ogType: 'product',
+      ogImage,
+      robots: 'index, follow',
+      jsonLd: buildProductJsonLd(product)
+    });
+  }, [product]);
+
 
   /* =====================================================
      LOADING
@@ -127,7 +149,7 @@ const ProductDetails = () => {
         <div className="text-center">
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-5">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-5xl">
@@ -563,7 +585,7 @@ const ProductDetails = () => {
               {/* BRAND */}
 
               <p className="text-crimson text-xs uppercase tracking-[0.25em] mb-4">
-                {product.brand || 'Crown $ Cuff'}
+                {product.brand || 'Crown & Cuff'}
               </p>
 
 
@@ -1044,7 +1066,7 @@ const ProductDetails = () => {
                       </p>
 
                       <p className="text-sm text-white/30 mt-3">
-                        Share your experience with the Crown $ Cuff community.
+                        Share your experience with the Crown & Cuff community.
                       </p>
 
                     </div>
@@ -1289,7 +1311,7 @@ const ProductDetails = () => {
               </p>
 
               <p className="text-xs text-white/25 leading-6 mt-2">
-                Every piece is carefully selected for the Crown $ Cuff collection.
+                Every piece is carefully selected for the Crown & Cuff collection.
               </p>
 
             </div>

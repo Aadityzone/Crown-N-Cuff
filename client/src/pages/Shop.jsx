@@ -644,7 +644,7 @@ const Shop = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
           <p className="text-crimson text-[9px] md:text-[10px] uppercase tracking-[0.35em] mb-2 md:mb-5">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-4xl md:text-7xl lg:text-8xl leading-none">
@@ -867,7 +867,7 @@ const Shop = () => {
 
                   <p className="text-sm text-white/30 max-w-md mx-auto mt-4 leading-7">
                     Try adjusting your filters or
-                    explore the complete Crown $ Cuff
+                    explore the complete Crown & Cuff
                     collection.
                   </p>
 
@@ -1005,7 +1005,7 @@ const Shop = () => {
           <div className="max-w-3xl">
 
             <p className="text-crimson text-[9px] uppercase tracking-[0.35em] mb-6">
-              Crown $ Cuff
+              Crown & Cuff
             </p>
 
             <h2 className="font-playfair text-4xl md:text-6xl leading-tight">

@@ -294,21 +294,140 @@ app.get('/sitemap.xml', async (req, res) => {
   }
 });
 
+// Serve robots.txt explicitly with HTTP 200 and text/plain content type
+app.get('/robots.txt', (req, res) => {
+  const robotsPath = path.resolve(__dirname, '../client/public/robots.txt');
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  if (fs.existsSync(robotsPath)) {
+    return res.status(200).sendFile(robotsPath);
+  }
+  const baseUrl = (
+    process.env.CLIENT_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    'https://crown-n-cuff.onrender.com'
+  )
+    .split(',')[0]
+    .trim()
+    .replace(/\/$/, '');
+  return res.status(200).send(
+    `User-agent: *\nAllow: /\nAllow: /api/products\nDisallow: /admin\nDisallow: /api/\nDisallow: /checkout\nDisallow: /my-account\nDisallow: /cart\nDisallow: /wishlist\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+  );
+});
+
 // Serve built React frontend in production (single-service deployment on Render)
 const clientDistPath = path.resolve(__dirname, '../client/dist');
 const shouldServeClient = process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true';
+const indexHtmlPath = path.join(clientDistPath, 'index.html');
 
-if (shouldServeClient && fs.existsSync(path.join(clientDistPath, 'index.html'))) {
-  app.use(express.static(clientDistPath, { maxAge: '1d' }));
-  app.get('*', (req, res, next) => {
+const escapeHtmlAttr = (str) =>
+  String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+const injectSeoIntoHtml = (html, { title, description, canonicalUrl, ogImage, robots = 'index, follow', ogType = 'website' }) => {
+  let out = html;
+  if (title) {
+    out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttr(title)}</title>`);
+    out = out.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeHtmlAttr(title)}" />`);
+    out = out.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`);
+  }
+  if (description) {
+    out = out.replace(/<meta name="description" content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeHtmlAttr(description)}" />`);
+    out = out.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${escapeHtmlAttr(description)}" />`);
+    out = out.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`);
+  }
+  if (canonicalUrl) {
+    out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`);
+    out = out.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`);
+  }
+  if (ogImage) {
+    out = out.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />`);
+    out = out.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />`);
+  }
+  out = out.replace(/<meta property="og:type" content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${escapeHtmlAttr(ogType)}" />`);
+  out = out.replace(/<meta name="robots" content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${escapeHtmlAttr(robots)}" />`);
+  return out;
+};
+
+if (shouldServeClient && fs.existsSync(indexHtmlPath)) {
+  const cachedIndexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  app.use(express.static(clientDistPath, { maxAge: '1d', index: false }));
+  app.get('*', async (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
       return next();
     }
-    res.sendFile(path.join(clientDistPath, 'index.html'));
+    try {
+      const baseUrl = (
+        process.env.CLIENT_URL ||
+        process.env.RENDER_EXTERNAL_URL ||
+        'https://crown-n-cuff.onrender.com'
+      )
+        .split(',')[0]
+        .trim()
+        .replace(/\/$/, '');
+
+      const cleanPath = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
+      const privatePrefixes = ['/admin', '/checkout', '/my-account', '/cart', '/wishlist', '/login', '/register', '/reset-password'];
+      const isPrivate = privatePrefixes.some((p) => cleanPath.startsWith(p));
+
+      if (cleanPath.startsWith('/products/')) {
+        const slug = decodeURIComponent(cleanPath.slice('/products/'.length).split('/')[0] || '');
+        if (slug) {
+          const Product = require('./models/Product');
+          const product = await Product.findOne(
+            { slug },
+            { name: 1, description: 1, price: 1, discountPrice: 1, images: 1 }
+          ).lean();
+          if (product) {
+            const effectivePrice = Number(product.discountPrice || product.price || 0);
+            const priceLabel = effectivePrice > 0 ? ` — ₹${effectivePrice.toLocaleString('en-IN')}` : '';
+            const rawImg = product.images?.[0] || '/crown-cuff-logo.png';
+            const ogImage = rawImg.startsWith('http')
+              ? rawImg
+              : `${baseUrl}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
+            const html = injectSeoIntoHtml(cachedIndexHtml, {
+              title: `${product.name}${priceLabel} | Crown & Cuff`,
+              description: String(product.description || `${product.name} at Crown & Cuff.`).slice(0, 155),
+              canonicalUrl: `${baseUrl}/products/${encodeURIComponent(slug)}`,
+              ogImage,
+              ogType: 'product',
+              robots: 'index, follow'
+            });
+            return res.status(200).type('html').send(html);
+          }
+        }
+      }
+
+      const staticMeta = {
+        '/shop': { title: 'Shop Watches & Sunglasses | Crown & Cuff', description: 'Browse the full Crown & Cuff collection of watches and sunglasses with pan-India shipping and Cash on Delivery.' },
+        '/watches': { title: 'Luxury Watches | Crown & Cuff', description: 'Explore watches from Crown & Cuff — selected for everyday style and gifting across India.' },
+        '/sunglasses': { title: 'Designer Sunglasses | Crown & Cuff', description: 'Shop bold, modern sunglasses at Crown & Cuff with pan-India Delhivery shipping.' },
+        '/about-us': { title: 'About Crown & Cuff | Official Brand Story', description: 'Learn about Crown & Cuff, an Indian e-commerce brand offering watches and sunglasses.' },
+        '/contact-us': { title: 'Contact Crown & Cuff | Support & Concierge', description: 'Get in touch with Crown & Cuff in Sirhind, Punjab for order help and product inquiries.' },
+        '/faq': { title: 'Frequently Asked Questions | Crown & Cuff', description: 'Answers about Crown & Cuff orders, Cash on Delivery, Delhivery shipping, and returns.' }
+      }[cleanPath];
+
+      if (staticMeta || isPrivate) {
+        const html = injectSeoIntoHtml(cachedIndexHtml, {
+          title: staticMeta?.title || 'Crown & Cuff',
+          description: staticMeta?.description || 'Official Crown & Cuff online store.',
+          canonicalUrl: `${baseUrl}${cleanPath}`,
+          robots: isPrivate ? 'noindex, nofollow' : 'index, follow'
+        });
+        return res.status(200).type('html').send(html);
+      }
+
+      return res.sendFile(indexHtmlPath);
+    } catch {
+      return res.sendFile(indexHtmlPath);
+    }
   });
 } else {
   app.get('/', (req, res) => {
-    res.send('Crown $ Cuff Backend REST API is running...');
+    res.send('Crown & Cuff Backend REST API is running...');
   });
 }
 

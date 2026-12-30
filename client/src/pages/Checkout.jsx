@@ -430,10 +430,10 @@ const Checkout = () => {
         currency:
           razorpayOrder.currency,
 
-        name: 'Crown $ Cuff',
+        name: 'Crown & Cuff',
 
         description:
-          'Crown $ Cuff Order',
+          'Crown & Cuff Order',
 
         order_id:
           razorpayOrder.order_id,
@@ -565,7 +565,7 @@ const Checkout = () => {
           <Package className="w-16 h-16 mx-auto mb-6 text-white/20" />
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-4">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-4xl mb-4">
@@ -712,7 +712,7 @@ const Checkout = () => {
           </button>
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-5">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-5xl md:text-7xl">

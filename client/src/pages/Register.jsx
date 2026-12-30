@@ -172,7 +172,7 @@ const Register = () => {
         <div className="text-center mb-10">
           <img
             src="/images/logo.png"
-            alt="Crown $ Cuff"
+            alt="Crown & Cuff"
             className="h-12 mx-auto mb-4 object-contain"
           />
 
@@ -181,7 +181,7 @@ const Register = () => {
           </h1>
 
           <p className="text-white/40 text-xs mt-2">
-            Join Crown $ Cuff for an exclusive luxury shopping experience
+            Join Crown & Cuff for an exclusive luxury shopping experience
           </p>
         </div>
 

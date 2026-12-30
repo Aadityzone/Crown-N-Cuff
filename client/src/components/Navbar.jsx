@@ -126,7 +126,7 @@ const Navbar = () => {
 
               <img
                 src="/crown-cuff-logo.png"
-                alt="Crown $ Cuff"
+                alt="Crown & Cuff"
                 className="
                   h-[54px]
                   sm:h-[60px]

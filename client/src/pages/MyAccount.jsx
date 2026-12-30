@@ -297,7 +297,7 @@ const MyAccount = () => {
           </h1>
 
           <p className="text-sm text-white/40 mb-8">
-            Sign in to access your Crown $ Cuff account.
+            Sign in to access your Crown & Cuff account.
           </p>
 
           <Link
@@ -334,7 +334,7 @@ const MyAccount = () => {
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-24">
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-6">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">
@@ -670,7 +670,7 @@ const MyAccount = () => {
                       </h2>
 
                       <p className="text-sm text-white/30 mt-3">
-                        View your recent Crown $ Cuff purchases.
+                        View your recent Crown & Cuff purchases.
                       </p>
 
                     </div>
@@ -709,7 +709,7 @@ const MyAccount = () => {
                       </h3>
 
                       <p className="text-sm text-white/30 mt-3">
-                        Your Crown $ Cuff collection starts here.
+                        Your Crown & Cuff collection starts here.
                       </p>
 
                       <Link

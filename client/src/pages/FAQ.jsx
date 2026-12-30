@@ -67,7 +67,7 @@ const FAQ = () => {
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-28">
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-6">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">

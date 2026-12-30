@@ -353,7 +353,7 @@ const QuickViewModal = ({ product, onClose }) => {
                 text-white/50
               ">
                 {product.brand ||
-                  'Crown $ Cuff'}
+                  'Crown & Cuff'}
               </p>
 
             </div>
@@ -385,7 +385,7 @@ const QuickViewModal = ({ product, onClose }) => {
               mb-4
             ">
               {product.brand ||
-                'Crown $ Cuff'}
+                'Crown & Cuff'}
             </p>
 
 
@@ -506,7 +506,7 @@ const QuickViewModal = ({ product, onClose }) => {
               line-clamp-4
             ">
               {product.description ||
-                'A carefully selected piece from the Crown $ Cuff collection, crafted for those who appreciate distinctive design and refined detail.'}
+                'A carefully selected piece from the Crown & Cuff collection, crafted for those who appreciate distinctive design and refined detail.'}
             </p>
 
 

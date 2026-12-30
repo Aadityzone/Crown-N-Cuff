@@ -62,7 +62,7 @@ const SearchResults = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
           <p className="text-crimson text-xs uppercase tracking-[0.3em] mb-5">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <div className="flex items-start gap-4">
@@ -312,7 +312,7 @@ const SearchResults = () => {
               <div>
 
                 <p className="text-crimson text-[10px] uppercase tracking-[0.3em] mb-3">
-                  Crown $ Cuff
+                  Crown & Cuff
                 </p>
 
                 <h3 className="font-playfair text-2xl md:text-3xl">

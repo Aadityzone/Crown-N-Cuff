@@ -214,7 +214,7 @@ const Home = () => {
           <img
             ref={heroImageRef}
             src="https://images.unsplash.com/photo-1619134778706-7015533a6150?w=1400&auto=format&fit=crop&q=75&fm=webp"
-            alt="Crown $ Cuff luxury watch"
+            alt="Crown & Cuff luxury watch"
             fetchPriority="high"
             decoding="async"
             className="absolute inset-[-5%] w-[110%] h-[110%] object-cover opacity-55 slow-zoom transition-transform duration-300 ease-out"
@@ -250,7 +250,7 @@ const Home = () => {
 
             <div className="overflow-hidden mb-5">
               <span className="hero-reveal hero-delay-1 block text-crimson text-[10px] md:text-xs uppercase tracking-[0.45em] font-semibold">
-                CROWN $ CUFF
+                Crown & Cuff
               </span>
             </div>
 
@@ -334,7 +334,7 @@ const Home = () => {
         <div className="max-w-6xl mx-auto">
 
           <p className="text-crimson text-[10px] uppercase tracking-[0.45em] mb-4 md:mb-8">
-            The Crown $ Cuff Philosophy
+            The Crown & Cuff Philosophy
           </p>
 
           <h2 className="font-playfair text-4xl sm:text-6xl md:text-8xl leading-[0.95] tracking-[-0.04em]">
@@ -678,7 +678,7 @@ const Home = () => {
       <section className="border-t border-white/5 py-14 md:py-44 px-6 text-center">
 
         <p className="text-crimson text-[10px] uppercase tracking-[0.5em] mb-4 md:mb-7">
-          Crown $ Cuff
+          Crown & Cuff
         </p>
 
         <h2 className="font-playfair text-5xl sm:text-7xl md:text-9xl tracking-[-0.06em] leading-none">

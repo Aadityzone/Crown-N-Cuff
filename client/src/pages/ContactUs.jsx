@@ -64,7 +64,7 @@ const ContactUs = () => {
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-28">
 
           <p className="text-crimson text-xs uppercase tracking-widest mb-6">
-            Crown $ Cuff Concierge
+            Crown & Cuff Concierge
           </p>
 
           <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">
@@ -112,7 +112,7 @@ const ContactUs = () => {
             <p className="text-white/40 text-sm leading-7 mt-7 max-w-lg">
               Whether you need help choosing the perfect
               timepiece, have a question about your order,
-              or simply want to know more about Crown $ Cuff,
+              or simply want to know more about Crown & Cuff,
               get in touch with our team.
             </p>
 
@@ -213,7 +213,7 @@ const ContactUs = () => {
               </p>
 
               <p className="text-xs uppercase tracking-widest text-white/30 mt-3">
-                Crown $ Cuff
+                Crown & Cuff
               </p>
 
             </div>

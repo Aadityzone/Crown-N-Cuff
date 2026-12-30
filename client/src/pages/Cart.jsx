@@ -33,7 +33,7 @@ const Cart = () => {
           </div>
 
           <p className="text-crimson text-[9px] uppercase tracking-[0.5em] mb-5">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="font-playfair text-4xl md:text-6xl leading-none">
@@ -124,7 +124,7 @@ const Cart = () => {
             tracking-[0.5em]
             mb-5
           ">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <div className="

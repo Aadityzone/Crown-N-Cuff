@@ -101,7 +101,7 @@ const Wishlist = () => {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-6 md:pt-32 md:pb-20">
 
             <p className="text-crimson text-[10px] uppercase tracking-[0.35em] mb-5">
-              Crown $ Cuff
+              Crown & Cuff
             </p>
 
             <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">
@@ -193,7 +193,7 @@ const Wishlist = () => {
             <div>
 
               <p className="text-crimson text-[10px] uppercase tracking-[0.35em] mb-5">
-                Crown $ Cuff
+                Crown & Cuff
               </p>
 
               <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl leading-none">
@@ -205,7 +205,7 @@ const Wishlist = () => {
 
               <p className="text-sm text-white/30 max-w-xl mt-7 leading-7">
                 The pieces you've chosen to keep close.
-                Your personal selection of Crown $ Cuff.
+                Your personal selection of Crown & Cuff.
               </p>
 
             </div>
@@ -371,7 +371,7 @@ const Wishlist = () => {
 
                   <p className="text-[9px] uppercase tracking-[0.2em] text-white/25 mb-2">
                     {product.brand ||
-                      'Crown $ Cuff'}
+                      'Crown & Cuff'}
                   </p>
 
                   <Link
@@ -518,7 +518,7 @@ const Wishlist = () => {
 
               <p className="text-xs text-white/25 leading-6 mt-2">
                 Every piece in the collection is selected
-                with the Crown $ Cuff standard in mind.
+                with the Crown & Cuff standard in mind.
               </p>
 
             </div>

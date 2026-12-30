@@ -14,7 +14,7 @@ const AboutUs = () => {
 
         <img
           src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=2200&auto=format&fit=crop&q=90"
-          alt="Crown $ Cuff watch"
+          alt="Crown & Cuff watch"
           className="
             absolute
             inset-0
@@ -80,7 +80,7 @@ const AboutUs = () => {
             tracking-[0.5em]
             mb-7
           ">
-            Crown $ Cuff
+            Crown & Cuff
           </p>
 
           <h1 className="
@@ -208,7 +208,7 @@ const AboutUs = () => {
             ">
               Founded on the belief that accessories are not merely
               decorative, but an extension of one's identity,
-              Crown $ Cuff was established to curate the finest
+              Crown & Cuff was established to curate the finest
               elements of fashion for those who walk their own path.
             </p>
 
@@ -220,7 +220,7 @@ const AboutUs = () => {
             ">
               Every watch mechanism, sunglasses acetate rim,
               and perfume scent note represents careful selection
-              and dedication to the standards we want Crown $ Cuff
+              and dedication to the standards we want Crown & Cuff
               to represent.
             </p>
 
@@ -296,7 +296,7 @@ const AboutUs = () => {
               tracking-[0.4em]
               text-white/40
             ">
-              Crown $ Cuff
+              Crown & Cuff
             </span>
 
           </div>
@@ -487,7 +487,7 @@ const AboutUs = () => {
             tracking-[0.5em]
             mb-8
           ">
-            The Crown $ Cuff Standard
+            The Crown & Cuff Standard
           </p>
 
           <h2 className="

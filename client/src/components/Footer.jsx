@@ -90,7 +90,7 @@ const Footer = () => {
                 tracking-[0.5em]
                 mb-6
               ">
-                Crown $ Cuff
+                Crown & Cuff
               </p>
 
               <h2 className="
@@ -195,7 +195,7 @@ const Footer = () => {
             >
               <img
                 src="/logo.png"
-                alt="Crown $ Cuff"
+                alt="Crown & Cuff"
                 className="
                   h-16
                   sm:h-20
@@ -457,7 +457,7 @@ const Footer = () => {
               Enter the world
               <br />
               <span className="italic text-white/30">
-                of Crown $ Cuff.
+                of Crown & Cuff.
               </span>
             </h3>
 
@@ -488,7 +488,7 @@ const Footer = () => {
                 </p>
 
                 <p className="mt-1 text-[10px] text-white/40">
-                  Thank you for joining Crown $ Cuff.
+                  Thank you for joining Crown & Cuff.
                 </p>
               </div>
 
@@ -587,7 +587,7 @@ const Footer = () => {
               tracking-[0.18em]
               text-white/25
             ">
-              © {new Date().getFullYear()} Crown $ Cuff.
+              © {new Date().getFullYear()} Crown & Cuff.
               All rights reserved.
             </p>
 

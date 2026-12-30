@@ -445,7 +445,7 @@ const ProductCard = ({ product, onQuickView }) => {
           text-white/30
           mb-2
         ">
-          {product.brand || 'Crown $ Cuff'}
+          {product.brand || 'Crown & Cuff'}
         </p>
 
 

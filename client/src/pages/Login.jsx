@@ -261,7 +261,7 @@ const Login = () => {
 
                   <img
                     src="/crown-cuff-logo.png"
-                    alt="Crown $ Cuff"
+                    alt="Crown & Cuff"
                     className="h-24 w-auto object-contain object-left"
                     onError={(e) => {
                       e.currentTarget.style.display =
@@ -279,7 +279,7 @@ const Login = () => {
                 <div>
 
                   <p className="text-crimson text-xs uppercase tracking-widest mb-5">
-                    The Crown $ Cuff Experience
+                    The Crown & Cuff Experience
                   </p>
 
                   <h1 className="font-playfair text-5xl xl:text-6xl leading-tight">
@@ -296,7 +296,7 @@ const Login = () => {
                   <p className="text-white/40 text-sm leading-7 max-w-sm mt-7">
                     Access your orders, saved pieces,
                     personal details, and everything
-                    that makes your Crown $ Cuff
+                    that makes your Crown & Cuff
                     experience yours.
                   </p>
 
@@ -370,7 +370,7 @@ const Login = () => {
 
                   <img
                     src="/crown-cuff-logo.png"
-                    alt="Crown $ Cuff"
+                    alt="Crown & Cuff"
                     className="h-20 w-auto mx-auto object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display =
@@ -629,7 +629,7 @@ const Login = () => {
 
                   <p className="text-xs text-white/30">
 
-                    New to Crown $ Cuff?
+                    New to Crown & Cuff?
 
                     <Link
                       to="/register"

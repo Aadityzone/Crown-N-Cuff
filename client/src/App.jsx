@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PrivateRoute from './components/PrivateRoute';
 import AdminRoute from './components/AdminRoute';
+import { applyPageSeo, STATIC_ROUTE_SEO } from './utils/seo';
 
 // Core storefront pages (eagerly loaded)
 import Home from './pages/Home';
@@ -48,11 +49,36 @@ const PageLoader = () => (
   </div>
 );
 
-// Auto-Scroll to top on route navigation
+// Auto-Scroll to top on route navigation + dynamic SEO
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (pathname.startsWith('/products/')) {
+      return;
+    }
+
+    const privatePrefixes = ['/admin', '/checkout', '/my-account', '/cart', '/wishlist', '/login', '/register', '/reset-password'];
+    const isPrivate = privatePrefixes.some((prefix) => pathname.startsWith(prefix));
+    const staticSeo = STATIC_ROUTE_SEO[pathname];
+
+    if (staticSeo) {
+      applyPageSeo({ ...staticSeo, canonicalPath: pathname, robots: 'index, follow' });
+    } else if (isPrivate) {
+      applyPageSeo({
+        title: 'Crown & Cuff',
+        description: 'Official Crown & Cuff online store.',
+        canonicalPath: pathname,
+        robots: 'noindex, nofollow'
+      });
+    } else if (pathname === '/search') {
+      applyPageSeo({
+        title: 'Search | Crown & Cuff',
+        description: 'Search watches and sunglasses at Crown & Cuff.',
+        canonicalPath: '/search',
+        robots: 'noindex, follow'
+      });
+    }
   }, [pathname]);
   return null;
 };

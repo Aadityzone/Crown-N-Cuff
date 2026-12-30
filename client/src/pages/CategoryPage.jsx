@@ -128,7 +128,7 @@ const CategoryPage = ({ category }) => {
       default:
         return {
           title: 'Premium Collection',
-          smallTitle: 'Crown $ Cuff',
+          smallTitle: 'Crown & Cuff',
           subtitle:
             'Discover the collection curated for those who stand apart.',
           img: 'https://images.unsplash.com/photo-1619134778706-7015533a6150?w=1400&auto=format&fit=crop&q=75&fm=webp'
@@ -245,7 +245,7 @@ const CategoryPage = ({ category }) => {
             mb-2.5
             md:mb-6
           ">
-            Crown $ Cuff — {banner.smallTitle}
+            Crown & Cuff — {banner.smallTitle}
           </p>
 
 
